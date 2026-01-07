@@ -1,0 +1,16 @@
+# ===== Cobaya outputs =====
+runs/
+*.checkpoint
+*.covmat
+*.progress
+*.1.txt
+*.updated.yaml
+*.input.yaml
+
+# ===== Python =====
+__pycache__/
+*.pyc
+
+# ===== OS / editors =====
+.DS_Store
+.vscode/

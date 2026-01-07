@@ -1,0 +1,57 @@
+# ===============================
+# Output
+# ===============================
+output: runs/cc_mcmc
+path: .
+
+# ===============================
+# Theory
+# ===============================
+theory:
+  theory.lcdm_bg.LCDMBackground:
+    python_path: .
+
+# ===============================
+# Likelihood
+# ===============================
+likelihood:
+  likelihoods.cc.CosmicChronometers:
+    python_path: .
+    data_file: data/cc_data.txt
+    cov_file: data/cc_cov.txt
+
+# ===============================
+# Parameters
+# ===============================
+params:
+  H0:
+    prior:
+      min: 40
+      max: 120
+    ref: 70
+    proposal: 1.0
+    latex: H_0
+
+  Omega_m:
+    prior:
+      min: 0.05
+      max: 0.6
+    ref: 0.3
+    proposal: 0.01
+    latex: \Omega_m
+
+  # Derived from likelihood (filled via _derived in logp)
+  chi2_cc:
+    derived: true
+    latex: \chi^2_{\mathrm{CC}}
+
+# ===============================
+# Sampler (MCMC)
+# ===============================
+sampler:
+  mcmc:
+    burn_in: 100
+    max_samples: 50000
+    Rminus1_stop: 0.03
+    learn_proposal: true
+    output_every: 60s
